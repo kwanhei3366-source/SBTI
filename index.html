@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>SBTI</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+      
+      <script src="script.js"></script>
+  </body>
+</html><!DOCTYPE html>
+<html>
+  <head>
+    <title>SBTI</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+      
+      <script src="script.js"></script>
+  </body>
+</html><!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🦄 SBTI 宇宙靈魂生物測試 🌈</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=ZCOOL+KuaiLe&family=Mochiand+One&display=swap');
+        body { 
+            font-family: 'ZCOOL KuaiLe', 'Mochiand One', sans-serif; 
+            transition: background 0.5s ease;
+        }
+        .bubble-btn {
+            transition: all 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        .bubble-btn:hover {
+            transform: scale(1.05) translateY(-3px);
+        }
+        .bounce-slow {
+            animation: bounce 2s infinite;
+        }
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+    </style>
+</head>
+<body class="bg-pink-100 min-h-screen flex items-center justify-center p-4">
+
+    <!-- 主容器 -->
+    <div id="game-card" class="max-w-md w-full bg-white rounded-3xl shadow-[0_20px_50px_rgba(244,143,177,0.3)] p-8 text-center relative overflow-hidden border-4 border-dashed border-pink-300">
+        
+        <!-- 裝飾小星星 -->
+        <div class="absolute top-4 left-4 text-2xl opacity-50 bounce-slow">⭐</div>
+        <div class="absolute bottom-4 right-4 text-2xl opacity-50 bounce-slow" style="animation-delay: 1s;">✨</div>
+
+        <!-- ================= 開始畫面 ================= -->
+        <div id="start-screen" class="animate__animated animate__fadeIn">
+            <div class="text-8xl mb-6 bounce-slow inline-block">🦖</div>
+            <h1 class="text-4xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-pink-500 to-purple-600 mb-4 tracking-wider">
+                SBTI 靈魂測試
+            </h1>
+            <p class="text-amber-600 font-bold bg-amber-50 rounded-full py-1 px-4 inline-block mb-6 text-sm border border-amber-200">
+                ✨ 2026 宇宙最新潮流分類法 ✨
+            </p>
+            <p class="text-gray-500 mb-8 text-base px-4">
+                拒絕複雜！12道超神準腦洞題，測出你在平行宇宙裡是哪種「四字英文」奇妙生物？
+            </p>
+            <button onclick="startQuiz()" class="w-full bg-gradient-to-r from-pink-400 to-amber-400 text-white font-black text-xl py-4 px-8 rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300 transform active:scale-95 border-b-4 border-pink-600">
+                出發！召喚靈魂 🚀
+            </button>
+        </div>
+
+        <!-- ================= 題目畫面 ================= -->
+        <div id="question-screen" class="hidden">
+            <!-- 進度條區 -->
+            <div class="flex justify-between items-center mb-6 text-pink-500 font-black">
+                <span id="progress-text" class="text-lg">01 / 12</span>
+                <div class="w-2/3 bg-pink-100 rounded-full h-4 p-1 border border-pink-200">
+                    <div id="progress-bar" class="bg-gradient-to-r from-pink-400 to-purple-400 h-2 rounded-full transition-all duration-300" style="width: 8%"></div>
+                </div>
+            </div>
+            
+            <!-- 插畫/表情符號區 -->
+            <div id="q-image" class="text-8xl my-6 animate__animated animate__jackInTheBox">🔮</div>
+            
+            <!-- 題目敘述 -->
+            <h2 id="q-text" class="text-2xl font-bold text-gray-800 mb-8 min-h-[64px] flex items-center justify-center px-2">
+                正在穿越時空...
+            </h2>
+            
+            <!-- 選項按鈕 -->
+            <div class="space-y-4">
+                <button onclick="choose('A')" id="btn-a" class="w-full bubble-btn py-4 px-6 bg-pink-50 border-2 border-pink-300 rounded-2xl text-lg font-bold text-pink-700 hover:bg-pink-100 active:bg-pink-200 text-left flex items-center shadow-sm">
+                    <span class="bg-pink-400 text-white rounded-xl px-2.5 py-1 mr-3 text-sm shadow-inner">A</span>
+                    <span id="text-a">選項 A</span>
+                </button>
+                <button onclick="choose('B')" id="btn-b" class="w-full bubble-btn py-4 px-6 bg-purple-50 border-2 border-purple-300 rounded-2xl text-lg font-bold text-purple-700 hover:bg-purple-100 active:bg-purple-200 text-left flex items-center shadow-sm">
+                    <span class="bg-purple-400 text-white rounded-xl px-2.5 py-1 mr-3 text-sm shadow-inner">B</span>
+                    <span id="text-b">選項 B</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- ================= 結果畫面 ================= -->
+        <div id="result-screen" class="hidden animate__animated animate__zoomIn">
+            <div class="bg-amber-50 border-2 border-dashed border-amber-300 rounded-2xl py-2 px-4 inline-block text-amber-700 font-bold mb-4 text-sm">
+                🎉 報告提煉完成！
+            </div>
+            <h2 class="text-xl font-bold text-gray-500">你的四字靈魂代碼是：</h2>
+            <h3 id="result-code" class="text-5xl font-black text-purple-600 tracking-widest my-2 animate__animated animate__heartBeat animate__infinite">GLOW</h3>
+            
+            <div id="result-emoji" class="text-9xl my-6 drop-shadow-lg">🦄</div>
+            
+            <h1 id="result-title" class="text-3xl font-extrabold text-pink-600 mb-4">閃閃發光社牛</h1>
+            
+            <div class="bg-gray-50 rounded-2xl p-4 text-left border border-gray-100 shadow-inner mb-6">
+                <p id="result-desc" class="text-gray-600 leading-relaxed text-base">
+                    你是人群中的彩虹...
+                </p>
+            </div>
+            
+            <button onclick="location.reload()" class="w-full bg-gray-800 text-white font-bold py-3 px-6 rounded-xl hover:bg-gray-700 transition transform active:scale-95 shadow-md">
+                再測一次 🔄
+            </button>
+        </div>
+    </div>
+
+    <!-- ================= 遊戲核心邏輯 ================= -->
+    <script>
+        // 12 道精心設計的玩耍風題目
+        // 四個維度分數：X/Y (社交/內省), O/I (腦洞/務實), W/C (感性/理性), Z/P (衝動/計劃)
+        const questions = [
+            { q: "流落荒島，你第一件事會做什麼？", a: "搭個舞台，對猴子進行演講", b: "挖個地洞，先睡個安穩覺", dim: "XY", img: "🏝️" },
+            { q: "看見天上飄過一朵形狀奇怪的雲，你覺得它像？", a: "外星人的宇宙飛船在偷看我", b: "就是一團普通的積雨雲", dim: "OI", img: "☁️" },
+            { q: "朋友跟另一半吵架哭著找你，你通常會？", a: "跟著一起罵！幫他遞衛生紙討拍", b: "理智分析，幫他列出對錯清單", dim: "WC", img: "😭" },
+            { q: "明天的旅行，你今晚的行李準備狀態是？", a: "衣服隨便塞兩件，護照帶了就行", b: "用Excel列好清單，分裝袋擺整齊", dim: "ZP", img: "🧳" },
+            { q: "如果有個按鈕按下去能賺一億，但外星人會帶走一隻蚊子，你按嗎？", a: "按爆它！按到按鈕壞掉為止", b: "懷疑這是不是詐騙，冷靜觀察", dim: "OI", img: "🚨" },
+            { q: "在派對上，你的電力通常維持多久？", a: "越嗨越有電，老子可以嗨到天亮", b: "兩小時後靈魂出竅，只想回家", dim: "XY", img: "🔋" },
+            { q: "看悲傷電影時，你的淚腺狀況是？", a: "哭到鄰居以為我家發生家暴", b: "內心毫無波動，甚至在想特效怎麼做的", dim: "WC", img: "🍿" },
+            { q: "突然收到一筆意外之財，你會？", a: "立刻清空購物車，今晚吃大餐", b: "存起來或者拿去理財投資", dim: "ZP", img: "💰" },
+            { q: "你更喜歡跟哪種人相處？", a: "滿腦子怪點子的狂熱藝術家", b: "說話靠譜、做事務實的實踐家", dim: "OI", img: "🧠" },
+            { q: "被不熟的同事稱讚今天穿得很漂亮，你會？", a: "立刻熱情反誇回去，開啟聊天模式", b: "尷尬微笑，說聲謝謝然後迅速尿遁", dim: "XY", img: "👗" },
+            { q: "如果你的寵物突然會說話，你覺得牠第一句會說？", a: "主人我好愛你！我們出去玩！", b: "愚蠢的人類，罐頭開快點", dim: "WC", img: "🐱" },
+            { q: "快要遲到了，此時出門的你是？", a: "不管了！一邊奔跑一邊隨機應變", b: "精準計算捷運每一站的時間，極限壓線", dim: "ZP", img: "🏃" }
+        ];
+
+        // 8 種超可愛 4字英文字母 靈魂人格資料庫
+        const db = {
+            "XOWZ": { name: "閃閃發光社牛 🦄", emoji: "🦄", desc: "【GLOW】你是宇宙中的超級發光體！充滿了瘋狂的腦洞與無限的熱情。只要有你在的地方，連路邊的草都會跟著跳舞。你的世界沒有「無聊」這兩個字！" },
+            "XOWP": { name: "忙碌點子蜜蜂 🐝", emoji: "🐝", desc: "【BUZZ】你擁有社牛的體質與超強的行動力。腦袋裡每秒鐘都有100個創意在爆炸，而且你還真的會去把它們實現！是個元氣滿滿的超級策劃大師。" },
+            "XICZ": { name: "開路先鋒勇者 🦁", emoji: "🦁", desc: "【BOLD】你是天生的老大！為人豪爽直接，做事講求效率與現實。你敢愛敢恨，遇到困難直接正面對決，熱情又霸氣的作風讓身邊的人都想抱你大腿。" },
+            "XICP": { name: "閃電效率教練 ⚡", emoji: "⚡", desc: "【FAST】你是一個既社會化又極度自律的奇妙生物。你喜歡與人互動，但更喜歡把所有事情都安排得井井有條。完美的執行力讓你在任何團隊都是神一般的存在。" },
+            "YOWZ": { name: "深海靈魂詩人 🐳", emoji: "🐳", desc: "【DEEP】你是一個內心住著一整個銀河系的隱士。外表安靜，內心卻情感洶湧、天馬行空。你擁有極高的共情能力和藝術細胞，懂你的人會沉迷於你的神祕魅力。" },
+            "YOWP": { name: "傲嬌高冷天才 🐈", emoji: "🐈", desc: "【MEOW】你就像一隻高貴的貓咪。你不需要喧囂的人群，因為你自己的內心世界就夠好玩了。你邏輯清晰、觀察敏銳，常常能一針見血地看穿世界（或愚蠢的人類）。" },
+            "YICZ": { name: "自由靈魂浪客 🐺", emoji: "🐺", desc: "【WILD】你追求極致的低調與自由。你不喜歡被規則束縛，最討厭虛偽的社交。你崇尚用最簡單、最真實的方式去體驗生活，是一匹在都市裡獨自美麗的酷帥孤狼。" },
+            "YICP": { name: "佛系懶懶大師 🦥", emoji: "🦥", desc: "【CHIL】世界末日來了？沒關係，你可能還在沙發上換個舒服的姿勢繼續躺著。你情緒穩定、生活務實，追求最大程度的舒適與和諧。跟你相處就像吹著夏天的微風一樣舒服。" }
+        };
+
+        // 題目與背景顏色映射（增加視覺玩耍感）
+        const bgColors = ["#fce7f3", "#f3e8ff", "#e0f2fe", "#fef3c7", "#dcfce7", "#ffedd5", "#fce7f3", "#f3e8ff", "#e0f2fe", "#fef3c7", "#dcfce7", "#ffedd5"];
+
+        let currentIdx = 0;
+        let scores = { X: 0, Y: 0, O: 0, I: 0, W: 0, C: 0, Z: 0, P: 0 };
+
+        function startQuiz() {
+            document.getElementById('start-screen').classList.add('hidden');
+            document.getElementById('question-screen').classList.remove('hidden');
+            showQuestion();
+        }
+
+        function showQuestion() {
+            const q = questions[currentIdx];
+            
+            // 更換可愛的背景色
+            document.body.style.backgroundColor = bgColors[currentIdx];
+
+            // 注入題目資訊
+            document.getElementById('q-text').innerText = q.q;
+            document.getElementById('q-image').innerText = q.img;
+            document.getElementById('text-a').innerText = q.a;
+            document.getElementById('text-b').innerText = q.b;
+            
+            // 更新進度
+            document.getElementById('progress-text').innerText = `${String(currentIdx + 1).padStart(2, '0')} / ${questions.length}`;
+            document.getElementById('progress-bar').style.width = `${((currentIdx + 1) / questions.length) * 100}%`;
+
+            // 重置動畫，讓每一題都有彈出的動感
+            const imgEl = document.getElementById('q-image');
+            imgEl.classList.remove('animate__jackInTheBox');
+            void imgEl.offsetWidth; 
+            imgEl.classList.add('animate__jackInTheBox');
+        }
+
+        function choose(answer) {
+            const currentQuestion = questions[currentIdx];
+            const dim = currentQuestion.dim; // 例如 "XY"
+            
+            // A 選項拿第一個字母，B 選項拿第二個字母
+            if (answer === 'A') {
+                scores[dim[0]]++;
+            } else {
+                scores[dim[1]]++;
+            }
+
+            currentIdx++;
+            if (currentIdx < questions.length) {
+                showQuestion();
+            } else {
+                calculateResult();
+            }
+        }
+
+        function calculateResult() {
+            document.getElementById('question-screen').classList.add('hidden');
+            document.getElementById('result-screen').classList.remove('hidden');
+            document.body.style.backgroundColor = "#fffbeb"; // 結果頁使用溫暖的琥珀黃
+
+            // 計算最終四字代碼
+            let finalCode = "";
+            finalCode += scores.X >= scores.Y ? "X" : "Y";
+            finalCode += scores.O >= scores.I ? "O" : "I";
+            finalCode += scores.W >= scores.C ? "W" : "C";
+            finalCode += scores.Z >= scores.P ? "Z" : "P";
+
+            // 尋找資料庫，如果沒匹配到（防呆），給予最全能的 GLOW 人格
+            const resData = db[finalCode] || db["XOWZ"];
+
+            // 渲染結果到畫面上
+            document.getElementById('result-code').innerText = finalCode;
+            document.getElementById('result-title').innerText = resData.name;
+            document.getElementById('result-emoji').innerText = resData.emoji;
+            document.getElementById('result-desc').innerText = resData.desc;
+        }
+    </script>
+</body>
+</html>
